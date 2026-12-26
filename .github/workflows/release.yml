@@ -1,0 +1,60 @@
+name: Lchat update feed
+on:
+  release:
+    types: [published, edited, deleted, unpublished, released, prereleased]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: lchat-public-feed
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == '2108364463/Lchat'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Read release metadata from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --paginate --slurp 'repos/2108364463/Lchat/releases?per_page=100' > "$RUNNER_TEMP/pages.json"
+      - name: Create update.json
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          rows=[]
+          pages=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'pages.json').read_text())
+          for page in pages:
+              for r in page:
+                  if r.get('draft'):continue
+                  tag=r['tag_name']
+                  m=re.fullmatch(r'v?([0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}(?:-[a-zA-Z0-9.-]{1,36})?)',tag)
+                  if not m:continue
+                  version=m[1]
+                  for a in r['assets']:
+                      match=re.fullmatch('Lchat-'+re.escape(version)+r'-([1-9][0-9]{0,8})\.apk',a['name'])
+                      if not match:continue
+                      if not re.fullmatch('sha256:[0-9a-fA-F]{64}',a.get('digest') or '') or not 0<a['size']<=134217728:
+                          raise SystemExit('Missing SHA-256 or invalid size. Check the uploaded APK and rerun this workflow.')
+                      rows.append(dict(tag_name=tag,versionCode=int(match[1]),prerelease=bool(r.get('prerelease') or '-' in version),body=(r.get('body') or '')[:4000],assets=[{k:a[k] for k in ['name','size','digest']}]))
+          if any(not r.get('draft') for page in pages for r in page) and not rows:raise SystemExit('No matching APK. Example: tag v1.0.4, file Lchat-1.0.4-108304.apk')
+          result=[]
+          for beta in [False,True]:
+              group=[x for x in rows if x['prerelease']==beta]
+              if group:result.append(max(group,key=lambda x:x['versionCode']))
+          pathlib.Path('update.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- update.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh Lchat update feed'
+            git push origin HEAD:main
+          fi
