@@ -1,14 +1,14 @@
 [
   {
-    "tag_name": "1.0.5",
-    "versionCode": 108305,
+    "tag_name": "1.0.6",
+    "versionCode": 108306,
     "prerelease": false,
-    "body": "### 新增\r\n- 历史版本及更新日志弹窗\r\n- 支持下载历史版本\r\n- 关于Lchat及项目鸣谢\r\n\r\n### 优化\r\n- 优化模块主页开关样式\r\n- 优化开关切换动画\r\n- 优化历史版本展示方式\r\n- 优化模块主页布局",
+    "body": "### 新增\r\n- 微信内部设置页新增检查更新\r\n- 微信内部新增自动推送新版本\r\n- 弹窗由下向上滑入过渡动画\r\n\r\n### 优化\r\n- 重新设计发现新版本弹窗\r\n- 优化更新日志排版\r\n- 统一模块App与微信内部更新弹窗样式\r\n- 优化弹窗圆角及按钮布局",
     "assets": [
       {
-        "name": "Lchat-1.0.5-108305.apk",
-        "size": 13260112,
-        "digest": "sha256:ea9933258eca43b0584bf8d2c558fe08ad60e7b89615d6d87178a4356b9307c9"
+        "name": "Lchat-1.0.6-108306.apk",
+        "size": 13262360,
+        "digest": "sha256:ed1b0fb6df0339b1a9e0bf663823f1d196ccc249cb6f8cc97f2c2b15d13f65c0"
       }
     ]
   }
