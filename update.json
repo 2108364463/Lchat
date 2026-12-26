@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "tag_name": "1.0.4",
+    "versionCode": 108304,
+    "prerelease": false,
+    "body": "## Lchat 1.0.4\r\n\r\n### 新增\r\n- 独立模块管理界面\r\n- GitHub 远程更新系统\r\n- 自动检查更新及通知\r\n- 远程公告\r\n- 正式版与测试版更新通道\r\n\r\n### 优化\r\n- 模块 App 与微信内部设置页面分离\r\n- 增加安装包完整性及签名校验",
+    "assets": [
+      {
+        "name": "Lchat-1.0.4-108304.apk",
+        "size": 13253928,
+        "digest": "sha256:7407e27522626a522b19f4ed38e8e3630669f648f119c1a35cb809b67a62dfd8"
+      }
+    ]
+  }
+]
