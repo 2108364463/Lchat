@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "tag_name": "1.2.10",
+    "versionCode": 26,
+    "prerelease": false,
+    "body": "",
+    "assets": [
+      {
+        "name": "Lchat-1.2.10-26.apk",
+        "size": 5796410,
+        "digest": "sha256:31a1b67ef7d18b699ce988cad4685b6ae67100573248042c0dba6687e2aaa587"
+      }
+    ]
+  }
+]
